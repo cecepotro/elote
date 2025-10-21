@@ -1,4 +1,6 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
+from entities.palindrome import Palindrome
+from entities.animal import Animal
 
 app = Flask(__name__)
 
@@ -10,6 +12,20 @@ def index():
 @app.route('/math')
 def math():
     return render_template('math.html')
+
+@app.route('/animals')
+def animals():
+    return render_template('animals.html', animals = Animal.get_list())
+
+@app.route('/palindrome', methods=['GET', 'POST'])
+def palindrome():
+    if request.method == 'POST':
+        phrase = request.form.get('input_phrase')
+
+        p = Palindrome(phrase)
+        result = p.is_palindrome()
+        return render_template('result.html', resultado = result)
+    return render_template('palindrome.html')
 
 if __name__ == '__main__':
     #Ejecuta Flask con la configuración predeterminada, la cual es:
